@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Memory Lab</h1>
+    <p>See how variables and pointers live in memory.</p>
+  </header>
+
+  <main>
+    <!-- LEFT SIDE: controls -->
+    <aside>
+      <section class="card">
+        <h2>1. Make a variable</h2>
+        <label>Name <input id="varName" placeholder="x"></label>
+        <label>Value <input id="varValue" type="number" placeholder="5"></label>
+        <button id="makeVar">Create variable</button>
+      </section>
+
+      <section class="card">
+        <h2>2. Point to it</h2>
+        <label>Pointer name <input id="ptrName" placeholder="p"></label>
+        <label>Points to <select id="ptrTarget"></select></label>
+        <button id="makePtr">Create pointer</button>
+      </section>
+
+      <section class="card">
+        <h2>3. Change it through the pointer</h2>
+        <label>Pointer <select id="usePtr"></select></label>
+        <label>New value <input id="newValue" type="number" placeholder="10"></label>
+        <button id="writePtr">Write value</button>
+      </section>
+
+      <button id="reset" class="secondary">Start over</button>
+    </aside>
+
+    <!-- RIGHT SIDE: memory -->
+    <div>
+      <p id="message" class="card" aria-live="polite"></p>
+      <h2>Memory</h2>
+      <div id="memory"></div>
+      <p class="soon">Coming next: allocation, freeing, and bug challenges.</p>
+    </div>
+  </main>
+</body>
+</html>

@@ -32,7 +32,8 @@ function nameIsOk(name) {
 
 // redraw the screen from the memory list
 function draw(highlightName) {
-  $("memory").innerHTML = "";
+  $("variables").innerHTML = "";
+  $("pointers").innerHTML = "";
   $("ptrTarget").innerHTML = "";
   $("usePtr").innerHTML = "";
 
@@ -52,13 +53,40 @@ function draw(highlightName) {
       "<div class='address'>" + item.address + "</div>" +
       "<div class='value'>" + item.value + "</div>" +
       "<strong>" + item.name + "</strong>" + extra;
-    $("memory").appendChild(box);
+    box.id = "box-" + item.name;
+    $(item.isPointer ? "pointers" : "variables").appendChild(box);
 
     // fill the dropdown menus
     const list = item.isPointer ? $("usePtr") : $("ptrTarget");
     list.add(new Option(item.name));
   });
+
+  drawArrows();
 }
+
+// draw a curve from each pointer up to the variable it points to
+function drawArrows() {
+  $("lines").innerHTML = "";
+
+  memory.filter((item) => item.isPointer).forEach((pointer) => {
+    const target = memory.find((other) => other.address === pointer.value);
+    const from = $("box-" + pointer.name);
+    const to = $("box-" + target.name);
+
+    const x1 = from.offsetLeft + from.offsetWidth / 2;
+    const y1 = from.offsetTop;
+    const x2 = to.offsetLeft + to.offsetWidth / 2;
+    const y2 = to.offsetTop + to.offsetHeight;
+
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    line.setAttribute("d", `M${x1} ${y1} C${x1} ${y1 - 50}, ${x2} ${y2 + 50}, ${x2} ${y2}`);
+    line.setAttribute("marker-end", "url(#tip)");
+    $("lines").appendChild(line);
+  });
+}
+
+// boxes move when the window changes size, so redraw the arrows
+window.addEventListener("resize", drawArrows);
 
 $("makeVar").onclick = () => {
   const name = $("varName").value.trim();

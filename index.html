@@ -44,7 +44,20 @@
     <div>
       <p id="message" class="card" aria-live="polite"></p>
       <h2>Memory</h2>
-      <div id="memory"></div>
+      <div id="memory">
+        <h3>Variables</h3>
+        <div id="variables" class="row"></div>
+        <h3>Pointers</h3>
+        <div id="pointers" class="row"></div>
+        <svg id="arrows">
+          <defs>
+            <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 0L10 5L0 10Z"/>
+            </marker>
+          </defs>
+          <g id="lines"></g>
+        </svg>
+      </div>
       <p class="soon">Coming next: allocation, freeing, and bug challenges.</p>
     </div>
   </main>
